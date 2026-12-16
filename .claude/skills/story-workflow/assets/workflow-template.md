@@ -25,6 +25,7 @@
 | Implementation Plan | PENDING | — | — | — |
 | Implementation Authorization | PENDING | — | — | — |
 | Code Review | PENDING | — | — | — |
+| Pull Request | PENDING | — | — | — |
 
 ## 01 Requirements
 

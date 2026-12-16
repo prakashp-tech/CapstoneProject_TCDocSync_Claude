@@ -51,11 +51,12 @@ The human starts a story by giving the Jira key and Atlassian site, e.g. "SCRUM-
 - Before Functional Test Design: Code Review PASS, no unresolved blocker, human Code Review approval.
 - Before Automation Testing: `READY FOR AUTOMATION` in section 07.
 - Before the PR draft: current PASS in `## 09 Final Verification`.
+- Before PR creation: the human must explicitly approve the exact `
 - At a human gate, present the verified section and stop. A specialist verdict or successful save is not human approval.
 - After material rework, reopen affected approvals and downstream evidence. Never reuse another story's approvals or results.
 
 ## Constraints
 - Don't author specialist content (only save a specialist's unchanged section via the verified fallback).
 - Don't edit Jira, application code, test scripts, or raw evidence.
-- Don't run tests, commit, push, open a PR, or merge — unless the human explicitly asks.
+- Don't run tests, commit, push, or merge unless the human explicitly asks. The only push/PR path is `github-pr-agent` Mode 2, and only after the Pull Request gate below.
 - Don't infer approval or mark unsaved work complete.
