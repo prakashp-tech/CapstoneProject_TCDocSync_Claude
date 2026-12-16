@@ -1,0 +1,52 @@
+# cmd: mvn -q exec:java -Dexec.mainClass=LoginAutomationScrum42 -Dscrum42.app.url=http://127.0.0.1:5173/ ; cwd: /c/Users/PrakashP/OneDrive - EPAM/Documents/Capstone Project Details/capstone_Claudecode/Capstone_Claude_Code/Capstone_Claude/automation
+Wed Dec 16 13:49:58 IST 2026
+Google Chrome 159.0.8154.58 
+[ERROR] Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.5.0:java (default-cli) on project login-automation: An exception occurred while executing the Java class. LoginAutomation -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+EXIT=1
+Wed Dec 16 13:50:05 IST 2026
+# Attempt 1 (mvn exec:java -Dexec.mainClass=LoginAutomationScrum42) FAILED: pom <mainClass>LoginAutomation</mainClass> overrides the -D property; no browser launched. See above output was: exec-maven-plugin 'LoginAutomation' not found, exit 1.
+# Attempt 2 cmd: java -cp target/classes;<deps from mvn dependency:build-classpath> -Dscrum42.app.url=http://127.0.0.1:5173/ LoginAutomationScrum42 ; cwd: /c/Users/PrakashP/OneDrive - EPAM/Documents/Capstone Project Details/capstone_Claudecode/Capstone_Claude_Code/Capstone_Claude/automation
+Wed Dec 16 13:50:23 IST 2026
+openjdk version "27" 2026-09-15
+Dec 16, 2026 1:50:32 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 159
+AC-1 PASS | exact text: Valid user - Please Proceed to Login. Greetings!!!
+AC-4 PASS | status is below the Login button, inside the form
+AC-3 PASS | old standalone message not displayed
+AC-2 PASS | message still visible after 5s with no action
+TC-04 PASS | message still visible after field edit
+Exception in thread "main" org.openqa.selenium.TimeoutException: Expected condition failed: waiting for LoginAutomationScrum42$$Lambda/0x00000000902e5400@492691d7
+(tried for 10 seconds with 500 milliseconds interval)
+Build info: version: '4.52.0', revision: '5b37fd4 5b37fd4d98c08d6a43a0790417f91b8f6f32fb5c'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '27'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.107 (2a7b1f031fc..., userDataDir: C:\Users\PrakashP\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49249}, goog:processID: 27848, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49249/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 1aa223ed5a733d302daf334f7eea1584
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at LoginAutomationScrum42.main(LoginAutomationScrum42.java:100)
+EXIT=1
+Wed Dec 16 13:50:49 IST 2026
+
+# ===== Attempt 3 (after script fix: WebElement.clear() replaced by Ctrl+A + Backspace in login helper; Attempt 2 failed at TC-19 wait because clear() left React state, password became 1234512345) =====
+# cmd: java -cp target/classes;<deps> -Dscrum42.app.url=http://127.0.0.1:5173/ LoginAutomationScrum42 ; cwd: /c/Users/PrakashP/OneDrive - EPAM/Documents/Capstone Project Details/capstone_Claudecode/Capstone_Claude_Code/Capstone_Claude/automation
+Wed Dec 16 13:51:34 IST 2026
+Dec 16, 2026 1:51:35 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 159
+AC-1 PASS | exact text: Valid user - Please Proceed to Login. Greetings!!!
+AC-4 PASS | status is below the Login button, inside the form
+AC-3 PASS | old standalone message not displayed
+AC-2 PASS | message still visible after 5s with no action
+TC-04 PASS | message still visible after field edit
+TC-19 PASS | second valid login shows the exact message once
+TC-18 PASS | message cleared after failed login
+AC-5 PASS | invalid pairs and old pair show no message
+BROWSER | chrome 159.0.8154.58 | chrome capability: {chromedriverVersion=159.0.8154.107 (2a7b1f031fc4b877e64bbd3fd319b8ebe3d95db2-refs/branch-heads/8154@{#3288}), userDataDir=C:\Users\PrakashP\AppData\Local\Temp\scoped_dir4324_1413754469} | launch option: --start-maximized; no headless option
+EXIT=0
+Wed Dec 16 13:51:45 IST 2026

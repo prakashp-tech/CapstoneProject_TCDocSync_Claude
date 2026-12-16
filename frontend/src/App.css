@@ -1,0 +1,97 @@
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.login-form {
+  display: flex;
+  width: min(100%, 380px);
+  flex-direction: column;
+  gap: 20px;
+  padding: 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 8%);
+  box-sizing: border-box;
+}
+
+.login-form h1 {
+  margin: 0 0 4px;
+  color: #172033;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.form-field input:focus-visible {
+  border-color: #2563eb;
+  outline: 3px solid rgb(37 99 235 / 20%);
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.field-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-form button {
+  min-height: 44px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: background-color 120ms ease;
+}
+
+.login-form button:hover {
+  background: #1d4ed8;
+}
+
+.login-form button:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 30%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .login-form {
+    padding: 28px 24px;
+  }
+}

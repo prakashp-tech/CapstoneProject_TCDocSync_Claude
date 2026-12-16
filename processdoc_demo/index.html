@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <title>Capstone SDLC Workflow | Agent Prompt Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: #121a2d;
+      --surface-2: #18233a;
+      --line: #293650;
+      --text: #edf2ff;
+      --muted: #a7b3ca;
+      --accent: #75e0bd;
+      --blue: #8eb6ff;
+      --warning: #ffd27b;
+      --danger: #ff9a9a;
+      --shadow: 0 18px 50px #0005;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, #1b3852 0, transparent 34rem),
+        radial-gradient(ellipse at 95% 12%, #30254f 0, transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      border-bottom: 1px solid #ffffff18;
+      background: #0b1020dc; backdrop-filter: blur(14px);
+    }
+    .topbar-inner {
+      min-height: 62px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 750; letter-spacing: .02em; }
+    .brand span { color: var(--accent); }
+    .toplink { color: var(--muted); font-size: .9rem; }
+    header.hero { padding: 78px 0 54px; }
+    .eyebrow {
+      color: var(--accent); font-size: .78rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    h1 { max-width: 850px; margin: 12px 0 18px; font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.03; letter-spacing: -.055em; }
+    .hero p { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 15px; border: 1px solid var(--line); border-radius: 10px;
+      color: var(--text); background: var(--surface-2); text-decoration: none;
+      font-weight: 700; cursor: pointer;
+    }
+    .button.primary { color: #09251d; background: var(--accent); border-color: var(--accent); }
+    .button:hover { transform: translateY(-1px); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; color: var(--muted); font-size: .82rem; }
+    main { padding-bottom: 70px; }
+    section { margin: 28px 0 48px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -.025em; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .panel, .agent-card, .step-card {
+      border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(155deg, #18233aee, #101729f2);
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 22px; }
+    .flow {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .step-card { min-height: 128px; padding: 16px; box-shadow: none; }
+    .step-no { color: var(--accent); font-size: .75rem; font-weight: 850; letter-spacing: .12em; }
+    .step-card h3 { margin-top: 6px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .callout {
+      margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--warning);
+      border-radius: 8px; background: #ffd27b12; color: #f4e5c4;
+    }
+    .callout strong { color: var(--warning); }
+    .callout.danger { border-color: var(--danger); background: #ff9a9a10; color: #f5d6d6; }
+    .callout.danger strong { color: var(--danger); }
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none;
+    }
+    .toc a {
+      display: inline-block; padding: 6px 10px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .84rem;
+    }
+    .agent-list { display: grid; gap: 16px; }
+    .agent-card { overflow: hidden; scroll-margin-top: 82px; }
+    .agent-head { padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+    .agent-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .agent-title h3 { margin: 0; font-size: 1.25rem; }
+    .number {
+      display: inline-grid; place-items: center; width: 30px; height: 30px;
+      border-radius: 9px; color: #09251d; background: var(--accent); font-weight: 850;
+    }
+    .agent-body { padding: 18px 22px 22px; }
+    .details {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .detail { padding: 12px; border: 1px solid #ffffff12; border-radius: 10px; background: #ffffff06; }
+    .detail b { display: block; margin-bottom: 4px; color: var(--blue); font-size: .77rem; text-transform: uppercase; letter-spacing: .08em; }
+    .detail span { color: var(--muted); font-size: .9rem; }
+    .prompt-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 8px; }
+    .prompt-label strong { color: var(--accent); }
+    .copy {
+      padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+      color: var(--text); background: #ffffff08; cursor: pointer; font-size: .82rem;
+    }
+    .copy:hover { border-color: var(--accent); }
+    pre {
+      overflow-x: auto; margin: 0; padding: 16px; border: 1px solid #ffffff14;
+      border-radius: 10px; background: #080d18; color: #dce8f8;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+      font: .88rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    code { color: #c8d8ff; }
+    .gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gate { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: #ffffff05; }
+    .gate b { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 42px; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 760px) {
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .details, .gate-grid { grid-template-columns: 1fr; }
+      header.hero { padding-top: 52px; }
+      .toplink { display: none; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .flow { grid-template-columns: 1fr; }
+      .agent-head, .agent-body { padding-left: 15px; padding-right: 15px; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+    @media print {
+      :root { color-scheme: light; --bg: white; --surface: white; --surface-2: #f4f6fa; --line: #ccd2dc; --text: #161b26; --muted: #4a5362; --accent: #087a5a; --blue: #174e9b; }
+      body { background: white; color: #161b26; }
+      .topbar { position: static; background: white; }
+      .copy, .hero-actions { display: none; }
+      .panel, .agent-card, .step-card { box-shadow: none; background: white; break-inside: avoid; }
+      pre { color: #1d2737; background: #f5f7fa; }
+      a { color: #174e9b; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" style="color:inherit;text-decoration:none">CAPSTONE <span>SDLC</span></a>
+      <a class="toplink" href="#agents">Jump to agent prompts ↓</a>
+    </div>
+  </nav>
+
+  <header class="hero wrap" id="top">
+    <div class="eyebrow">Practical workflow guide</div>
+    <h1>From Jira story<br>to review-ready change.</h1>
+    <p>A step-by-step guide to the capstone team's specialist agents: what each step does, what evidence it hands off, where people approve, and a copy-ready prompt for every agent.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#agents">Browse all 11 agent prompts</a>
+      <button class="button" type="button" onclick="window.print()">Print / save as PDF</button>
+    </div>
+    <div class="meta-row">
+      <span class="pill">11 agents</span>
+      <span class="pill">Human approval gates</span>
+      <span class="pill">Prompts are editable templates</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / The process</div><h2>One phase at a time</h2></div>
+        <span class="muted">Use one Jira story key throughout.</span>
+      </div>
+      <div class="flow" aria-label="Workflow phases">
+        <article class="step-card"><span class="step-no">01 · INTAKE</span><h3>Verify Jira</h3><p>Confirm the issue exists in the supplied Jira site.</p></article>
+        <article class="step-card"><span class="step-no">02 · DISCOVER</span><h3>Agree requirements</h3><p>Resolve ambiguity and approve testable acceptance criteria.</p></article>
+        <article class="step-card"><span class="step-no">03 · DESIGN</span><h3>Architecture + review</h3><p>Propose a minimal design; check criterion coverage; approve.</p></article>
+        <article class="step-card"><span class="step-no">04 · PLAN</span><h3>Plan the work</h3><p>Sequence approved tasks and verification; approve before coding.</p></article>
+        <article class="step-card"><span class="step-no">05 · BUILD</span><h3>Implement</h3><p>Implement only approved plan items, then hand off for review.</p></article>
+        <article class="step-card"><span class="step-no">06 · REVIEW</span><h3>Review + define cases</h3><p>Inspect changes; define stable functional cases after review passes.</p></article>
+        <article class="step-card"><span class="step-no">07 · VERIFY</span><h3>Automate + final review</h3><p>Run mapped tests with saved evidence; independently verify coverage.</p></article>
+        <article class="step-card"><span class="step-no">08 · HANDOFF</span><h3>Draft MR description</h3><p>Prepare a reviewable draft. No push or MR action without approval.</p></article>
+      </div>
+      <div class="callout"><strong>Human approval is a real gate.</strong> A generated document or a reviewer’s “ready” status is not approval. Approve the exact artifact/version in the conversation, and have the orchestrator record that approval before the next phase.</div>
+    </section>
+
+    <section id="prepare">
+      <div class="section-heading"><div><div class="eyebrow">02 / Before starting</div><h2>Prepare your story context</h2></div></div>
+      <div class="panel">
+        <p>Replace the bracketed values in each prompt, then use the corresponding custom agent in the agent picker. Begin with the orchestrator; it should invoke specialists in sequence and maintain the workflow tracker.</p>
+        <ul class="muted">
+          <li><code>[JIRA-KEY]</code>: the exact story key, such as <code>SCRUM-37</code>.</li>
+          <li><code>[JIRA-SITE-URL]</code>: the Jira site's base URL, such as <code>https://your-team.atlassian.net</code>.</li>
+          <li>Supply the specific approval only after reviewing the artifact. Do not say an artifact is approved before you have checked it.</li>
+          <li>Keep all story artifacts tied to the same Jira key. If a required artifact or approval is missing, ask the owner to resolve it instead of borrowing another story's evidence.</li>
+        </ul>
+      </div>
+      <div class="callout danger"><strong>Repository configuration caveat:</strong> Agent definitions do not use one consistent artifact naming scheme. Early agents often refer to root files such as <code>requirements.md</code>, <code>architecture.md</code>, <code>impl-plan.md</code>, and <code>code-review.md</code>; later reviewers use keyed files such as <code>requirements-[JIRA-KEY].md</code> and <code>design-review-[JIRA-KEY].md</code>. Confirm the current story's authoritative paths with the orchestrator before proceeding; never treat an unkeyed file from a different story as evidence. The GitLab MR agent is explicitly configured for SCRUM-35, its named branches, and unkeyed reports; it is not a generic SCRUM-37 MR agent.</div>
+    </section>
+
+    <section id="gates">
+      <div class="section-heading"><div><div class="eyebrow">03 / Approval checkpoints</div><h2>What must be true to advance</h2></div></div>
+      <div class="gate-grid">
+        <div class="gate"><b>Requirements → Architecture</b><p class="muted">Jira read verified; open questions answered; requirements artifact explicitly approved.</p></div>
+        <div class="gate"><b>Architecture → Plan</b><p class="muted">Architecture approved; design review report exists, covers every criterion, has no blocking findings, and human approves the review.</p></div>
+        <div class="gate"><b>Plan → Implementation</b><p class="muted">Dependency-ordered plan is reviewed and explicitly approved. The implementation agent must stop if that approval is absent.</p></div>
+        <div class="gate"><b>Implementation → Functional design</b><p class="muted">Implementation is ready; code review has no unresolved blockers and is explicitly approved.</p></div>
+        <div class="gate"><b>Functional design → Automation</b><p class="muted">Every acceptance criterion maps to actionable, stable case IDs; specification says READY FOR AUTOMATION.</p></div>
+        <div class="gate"><b>Automation → Final review</b><p class="muted">Every required case has a current outcome, reproducible command/context, and saved execution evidence. A script alone is not evidence.</p></div>
+        <div class="gate"><b>Final review → MR draft</b><p class="muted">Final Reviewer saves a PASS report with traceable evidence and no unresolved blocker.</p></div>
+        <div class="gate"><b>MR draft → GitLab actions</b><p class="muted">Draft approval is separate from permission to push, create/open, or merge an MR. The agent itself only drafts.</p></div>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="section-heading">
+        <div><div class="eyebrow">04 / Copy-ready prompts</div><h2>Every agent, one handoff at a time</h2></div>
+        <span class="muted">Copy a prompt, fill placeholders, review the result.</span>
+      </div>
+      <ul class="toc" aria-label="Agent prompt navigation">
+        <li><a href="#agent-orchestrator">Orchestrator</a></li>
+        <li><a href="#agent-requirements">Requirements Analyst</a></li>
+        <li><a href="#agent-architect">Architect</a></li>
+        <li><a href="#agent-design-reviewer">Design Reviewer</a></li>
+        <li><a href="#agent-planner">Implementation Planner</a></li>
+        <li><a href="#agent-implementation">Implementation Agent</a></li>
+        <li><a href="#agent-code-reviewer">Code Reviewer</a></li>
+        <li><a href="#agent-functional">Functional Tester</a></li>
+        <li><a href="#agent-automation">Automation Tester</a></li>
+        <li><a href="#agent-final">Final Reviewer</a></li>
+        <li><a href="#agent-gitlab">GitLab MR Agent</a></li>
+      </ul>
+
+      <div class="agent-list">
+        <article class="agent-card" id="agent-orchestrator">
+          <div class="agent-head"><div class="agent-title"><span class="number">1</span><h3>SDLC Orchestrator</h3></div><p class="muted">Coordinates phases, checks evidence and approvals, routes rework, and maintains <code>workflow-status.md</code>. It must not perform specialist work itself.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Jira key, site URL, requested scope</span></div>
+              <div class="detail"><b>Owns</b><span>Phase sequencing, status, approval requests, rework routing</span></div>
+              <div class="detail"><b>Handoff</b><span>Evidence-backed next action or a precise blocker</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Start the capstone SDLC workflow for [JIRA-KEY] in [JIRA-SITE-URL]. Begin with verified Jira intake through the Requirements Analyst. Work on one phase at a time, invoke the named specialist for specialist work, and keep workflow-status.md current with owner, status, evidence, and next action. Pause for my explicit approval or clarification at every required human gate. Never infer approval, reuse another story's artifacts, or proceed past a blocker. Do not write application code, run tests, commit, push, open, or merge an MR. Report the exact authoritative artifact paths for this story before each handoff.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-requirements">
+          <div class="agent-head"><div class="agent-title"><span class="number">2</span><h3>Requirements Analyst</h3></div><p class="muted">Reads the Jira story, separates explicit requirements from unknowns, asks focused questions, and drafts testable requirements. Intake-only mode verifies issue access and stops.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Jira key and Jira site URL</span></div>
+              <div class="detail"><b>Produces</b><span>Issue summary, quoted acceptance criteria, clarified requirements artifact</span></div>
+              <div class="detail"><b>Important</b><span>Do not reconstruct a failed Jira read from memory or local files</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Requirements Analyst: process [JIRA-KEY] from [JIRA-SITE-URL] in requirements mode. Read the Jira issue directly, quote its acceptance criteria, distinguish explicit requirements from unanswered questions, and ask me focused questions before drafting where needed. Create the requirements artifact using the authoritative path agreed with the orchestrator, with testable acceptance criteria. Do not edit Jira or application code. Present the draft and wait for my explicit approval before any commit; if Jira access fails, report the exact error and stop.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-architect">
+          <div class="agent-head"><div class="agent-title"><span class="number">3</span><h3>Architect Agent</h3></div><p class="muted">Proposes the simplest design that satisfies the approved requirements and reuses the existing app. It stops at the design-review handoff.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Approved requirements and existing frontend</span></div>
+              <div class="detail"><b>Produces</b><span>Architecture proposal, component responsibilities, flow and criterion coverage</span></div>
+              <div class="detail"><b>Does not</b><span>Write code, add packages, edit requirements, or commit</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Architect Agent: for [JIRA-KEY], read only the approved requirements artifact for this story and inspect the existing frontend. Propose the simplest architecture that meets every approved criterion; explain reusable components, responsibilities, data flow, and criterion coverage. Keep authentication and explicitly deferred behavior out of scope. Use the authoritative story-specific architecture path confirmed by the orchestrator; do not overwrite existing work. Report unresolved design decisions and stop for design review and human approval. Do not write code, install packages, edit requirements, or commit.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-design-reviewer">
+          <div class="agent-head"><div class="agent-title"><span class="number">4</span><h3>Design Reviewer</h3></div><p class="muted">Checks the proposed architecture against each approved acceptance criterion, records gaps and severity, and saves a keyed review report. “Ready for human review” is not approval.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Story key, matching approved requirements and architecture</span></div>
+              <div class="detail"><b>Produces</b><span><code>design-review-[JIRA-KEY].md</code></span></div>
+              <div class="detail"><b>Handoff</b><span>Coverage table, findings, outcome: READY FOR HUMAN REVIEW or REWORK REQUIRED</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Design Reviewer: review the approved requirements and architecture for [JIRA-KEY] only. Use the matching story-keyed files. Trace every acceptance criterion to an architecture section, classify findings as blocking or non-blocking, and recommend corrections without applying them. Save and read back design-review-[JIRA-KEY].md. If an input is missing, report its exact path and mark BLOCKED; do not substitute another story's files or infer approval. Return the report path and outcome. Do not edit the architecture or begin planning.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-planner">
+          <div class="agent-head"><div class="agent-title"><span class="number">5</span><h3>Implementation Planner</h3></div><p class="muted">Creates a dependency-ordered, prioritized plan mapped to approved acceptance criteria, including verification steps but no test execution.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Approved requirements, architecture and non-blocking approved design review</span></div>
+              <div class="detail"><b>Produces</b><span>Implementation plan with IDs, priorities, prerequisites and readiness</span></div>
+              <div class="detail"><b>Handoff</b><span>Plan proposal for separate human approval</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Implementation Planner: for [JIRA-KEY], verify the matching requirements, approved architecture, and design-review report. Do not proceed if an input, explicit approval, or blocker check fails. Create a dependency-ordered implementation plan with unique task IDs, priorities, expected outcomes, prerequisites, readiness, criterion mapping, and planned verification. Do not add unapproved scope or run tests. Use the story's authoritative plan path and do not overwrite existing work. Present the plan and stop for my approval before implementation.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-implementation">
+          <div class="agent-head"><div class="agent-title"><span class="number">6</span><h3>Implementation Agent</h3></div><p class="muted">Implements only approved plan items after checking the upstream artifacts and approvals, then stops for Code Review.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Approved requirements, architecture, design review and plan</span></div>
+              <div class="detail"><b>Produces</b><span>Approved code changes and completed plan-task IDs</span></div>
+              <div class="detail"><b>Does not</b><span>Run tests, install packages, commit, or expand the approved scope</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Implementation Agent: implement the approved plan for [JIRA-KEY] only. First verify the matching requirements, architecture, design review and implementation plan, including explicit architecture and plan approvals and no unresolved blockers. If any evidence is missing or ambiguous, stop and name it. Inspect the existing frontend, make only the approved changes, preserve agreed scope, and report changed files, completed plan IDs, and remaining blockers. Stop for Code Review. Do not run tests, install packages, edit approved artifacts, commit, or create a pull request.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-code-reviewer">
+          <div class="agent-head"><div class="agent-title"><span class="number">7</span><h3>Code Reviewer</h3></div><p class="muted">Reviews implementation against approved requirements and plan, reports evidence-based findings, and drafts a review artifact. It does not fix code or run tests.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Approved upstream artifacts and implementation diff</span></div>
+              <div class="detail"><b>Produces</b><span>Code review with locations, impact, severity and recommendations</span></div>
+              <div class="detail"><b>Handoff</b><span>Human reviews findings; orchestrator records the gate</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Code Reviewer: review the [JIRA-KEY] implementation against the matching approved requirements, architecture, design review, and plan. Verify the exact acceptance behaviors and agreed exclusions. Report every finding with file/line, impact, severity, and a recommended fix; distinguish blockers from observations. Do not claim test results without saved evidence and do not run tests. Save the review to the authoritative path for this story without overwriting existing work. Return its path and blockers, then stop for human review.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-functional">
+          <div class="agent-head"><div class="agent-title"><span class="number">8</span><h3>Functional Tester</h3></div><p class="muted">Designs independent, human-readable test cases with stable IDs and exact expected outcomes. This phase designs cases only; it does not execute them or ask for observations.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Code Review PASS and approved story requirements</span></div>
+              <div class="detail"><b>Produces</b><span><code>manual-test-report-[JIRA-KEY].md</code> as case specification</span></div>
+              <div class="detail"><b>Handoff</b><span>Every criterion mapped; READY FOR AUTOMATION</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Functional Tester: for [JIRA-KEY], verify Code Review is PASS in workflow-status.md and the matching code-review report has no unresolved blocking finding. Design independent functional cases for every approved acceptance criterion. Give each a stable case ID, requirement reference, preconditions, test data, ordered actions, and observable expected results; include a criterion-to-case coverage table. Preserve existing case IDs if resuming. Save and verify manual-test-report-[JIRA-KEY].md as a case specification and mark READY FOR AUTOMATION only if all cases are actionable. Do not execute tests, browse, or report case outcomes.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-automation">
+          <div class="agent-head"><div class="agent-title"><span class="number">9</span><h3>Automation Tester</h3></div><p class="muted">Maps every functional case to automated assertions, executes the appropriate suites, and saves reproducible, case-level evidence for final review.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Functional design PASS, READY FOR AUTOMATION, and all case IDs</span></div>
+              <div class="detail"><b>Produces</b><span>Automation report, scripts and saved runner output</span></div>
+              <div class="detail"><b>Browser policy</b><span>UI browser tests: Google Chrome headed only; no fallback</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Automation Tester: execute the approved [JIRA-KEY] functional specification. First verify the Functional Test Case Design gate and READY FOR AUTOMATION status. Map every case ID to tests before adding scripts; reuse existing tests where suitable and preserve each case ID. Run the required test levels against the current implementation. For browser UI tests, use Google Chrome in headed mode only; inspect the runner's actual options, and if headed Chrome cannot launch, mark affected cases NOT RUN with the exact blocker—do not use headless or another browser. Save automation-test-report-[JIRA-KEY].md with commands, working directory, test level, browser/version and effective launch evidence when applicable, per-case outcomes, output references and totals. Read it back and return PASS, REWORK, or BLOCKED. Do not change production code or approved expectations.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-final">
+          <div class="agent-head"><div class="agent-title"><span class="number">10</span><h3>Final Reviewer</h3></div><p class="muted">Independently traces approved criteria through functional cases to executed tests and saved evidence, checks final-document quality, and records a verdict.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Start with</b><span>Upstream approvals, case specification, automation report and runner evidence</span></div>
+              <div class="detail"><b>Produces</b><span><code>verification-review-[JIRA-KEY].md</code></span></div>
+              <div class="detail"><b>Verdict</b><span>Exactly one: PASS, REWORK, or BLOCKED</span></div>
+            </div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>Final Reviewer: independently verify [JIRA-KEY] using only the matching story artifacts. Check upstream approvals and scope, then trace each acceptance criterion through functional case ID, automated test and assertion, outcome, and saved evidence. Verify current runner output and the approved browser scope; do not require manual observations, run tests, or treat aggregate counts/source code as sufficient evidence. Review the designated final document against agreed quality criteria; if those criteria are missing, report BLOCKED with a focused question. Save and read back verification-review-[JIRA-KEY].md with the traceability table, accepted deferrals, unresolved actions/owners, and exactly one verdict: PASS, REWORK, or BLOCKED. Return the path and next action.</pre>
+          </div>
+        </article>
+
+        <article class="agent-card" id="agent-gitlab">
+          <div class="agent-head"><div class="agent-title"><span class="number">11</span><h3>GitLab MR Agent</h3></div><p class="muted">Prepares an MR description and changelog entry for human review. It does not push, create/open, or merge an MR.</p></div>
+          <div class="agent-body">
+            <div class="details">
+              <div class="detail"><b>Configured scope</b><span>SCRUM-35, source <code>feature/scrum-35-login-validation</code>, target <code>main</code></span></div>
+              <div class="detail"><b>Produces</b><span>Draft summary, changes, evidence, limitations and reviewer checklist</span></div>
+              <div class="detail"><b>Does not</b><span>Perform GitLab actions; draft approval is not action authorization</span></div>
+            </div>
+            <div class="callout danger"><strong>Only use as configured.</strong> This agent is hard-coded to SCRUM-35 and its branch/report names. Do not use the prompt below for another Jira story unless its configuration and evidence paths have first been deliberately updated and reviewed.</div>
+            <div class="prompt-label"><strong>Sample prompt</strong><button class="copy" type="button">Copy prompt</button></div>
+            <pre>GitLab MR Agent: prepare the SCRUM-35 merge request description draft only. Verify the required source branch feature/scrum-35-login-validation, target main, and current head commit; stop if they do not match. Read the configured SCRUM-35 reports and relevant repository files. Include Summary, Changes Made, Test Evidence, Known Limitations, Reviewer Checklist, and a one-line changelog entry. Distinguish saved evidence from claims and do not claim the current head was tested unless the evidence identifies that revision. Present the complete draft and wait for explicit human approval. Do not push, create/open, or merge an MR.</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="section-heading"><div><div class="eyebrow">05 / Evidence and rework</div><h2>Keep the handoffs trustworthy</h2></div></div>
+      <div class="panel">
+        <ul class="muted">
+          <li>Record the phase owner, status, artifact/evidence path, approval state, and next action in <code>workflow-status.md</code>.</li>
+          <li>Distinguish design from execution: functional cases describe what to test; only saved automation output demonstrates what ran.</li>
+          <li>Use per-case PASS only when the mapped assertions actually executed and passed. Use FAIL for observed failures and NOT RUN with a reason when execution did not happen.</li>
+          <li>When a blocking issue is fixed, reopen and re-check every downstream gate that depends on the changed artifact or implementation.</li>
+          <li>Never silently broaden requirements, alter approved test expectations, reuse stale test evidence after relevant code changes, or represent automated browser observations as human manual execution.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Capstone SDLC Agent Prompt Guide · Standalone HTML · Prompts are starting points; the agent definition and human-approved story artifacts remain authoritative.</div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy").forEach(function (button) {
+      button.addEventListener("click", async function () {
+        const prompt = button.closest(".agent-body").querySelector("pre").innerText;
+        const original = button.innerText;
+        try {
+          await navigator.clipboard.writeText(prompt);
+          button.innerText = "Copied";
+          setTimeout(function () { button.innerText = original; }, 1400);
+        } catch (error) {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          const block = button.closest(".agent-body").querySelector("pre");
+          range.selectNodeContents(block);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.innerText = "Select and copy";
+          setTimeout(function () { button.innerText = original; }, 1800);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

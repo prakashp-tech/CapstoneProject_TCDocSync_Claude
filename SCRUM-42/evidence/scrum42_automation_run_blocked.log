@@ -1,0 +1,12 @@
+SCRUM-42 Phase 08 attempt, 2026-12-16 (log of prerequisite checks; browser run NOT executed)
+--- cwd: /c/Users/PrakashP/OneDrive - EPAM/Documents/Capstone Project Details/capstone_Claudecode/Capstone_Claude_Code/Capstone_Claude
+--- chrome: Google Chrome 159.0.8154.58
+--- java -version
+openjdk version "27" 2026-09-15
+OpenJDK Runtime Environment (build 27+35-2325)
+OpenJDK 64-Bit Server VM (build 27+35-2325, mixed mode, sharing)
+--- mvn -q -DskipTests compile (cwd automation/): exit 0, LoginAutomationScrum42.class produced
+--- ls frontend/node_modules
+ls: cannot access 'frontend/node_modules': No such file or directory
+--- curl http://127.0.0.1:5173/ -> HTTP 000 (000 = no server)
+--- RESULT: dev server cannot start (vite not installed; npm install not authorized). All cases NOT RUN.
