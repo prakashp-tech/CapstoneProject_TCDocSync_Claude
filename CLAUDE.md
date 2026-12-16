@@ -16,4 +16,4 @@ React login app (`frontend/`) + Selenium Java browser tests (`automation/`), bui
 ## Non-negotiables
 - Human approval gates are never inferred; only the orchestrator edits Workflow Status/Approval Records.
 - Browser automation is headed Google Chrome only; never report an unrun test as passed.
-- No commit/push/PR/merge unless the human explicitly asks. Repo host is GitHub (use branches + pull requests).
+- No commit/push/merge unless the human explicitly asks. The `github-pr-agent` may push the feature branch and open a PR (via `gh`) only after the human approves the section 10 draft; nothing is ever merged automatically. Repo host is GitHub: work on a feature branch, never on `main`.
