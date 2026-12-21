@@ -4,6 +4,9 @@ import './App.css'
 const VALID_USERNAME = 'user@123'
 const VALID_PASSWORD = '12345'
 const SUCCESS_MESSAGE = 'Valid user - Please Proceed to Login. Greetings!!!'
+const MOCK_USERNAME = 'demo@example.test'
+const MOCK_PASSWORD = 'DemoPass123!'
+const MOCK_SUCCESS_MESSAGE = 'Valid user - Please Proceed to Login. Greetings Welcome In Buddy...!!!'
 
 function App() {
   const [username, setUsername] = useState('')
@@ -20,6 +23,13 @@ function App() {
       && password === VALID_PASSWORD
     ) {
       setResult(SUCCESS_MESSAGE)
+    }
+
+    if (
+      username === MOCK_USERNAME
+      && password === MOCK_PASSWORD
+    ) {
+      setResult(MOCK_SUCCESS_MESSAGE)
     }
   }
 
